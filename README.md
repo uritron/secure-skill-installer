@@ -1,0 +1,65 @@
+<p align="center">
+  <a href="https://urilev.com"><img src="https://urilev.com/wp-content/uploads/2026/10/fav_alef-512-300x300.png" width="96" alt="Uri Lev"></a>
+</p>
+
+<h1 align="center">secure-skill-installer</h1>
+
+<p align="center">סקיל ל-Claude שבודק כל סקיל, פלאגין או סוכן לפני שהוא מותקן אצלכם<br>
+מאת <a href="https://urilev.com">אורי לוינשטיין · urilev.com</a></p>
+
+<div dir="rtl">
+
+## למה צריך את זה
+
+סקיל שמתקינים ל-Claude רץ עם אותה סמכות כמו ההוראות שלכם. בפועל זה קוד והוראות מאדם זר. הסקיל הזה שם שער בדיקה לפני כל התקנה.
+
+## מה הוא עושה
+
+1. **סורק בלי להריץ.** מוריד את הסקיל לתיקייה מבודדת, מריץ סורק סטטי וקורא כל קובץ במלואו.
+2. **מדווח בעברית פשוטה.** מה הסקיל עושה ולמי הוא מתאים, אילו חשבונות והרשאות הוא צריך, האם הוא מריץ פקודות, שולח מידע החוצה, מוחק מידע או דורש שירות בתשלום, מה חשוד ומה לא נבדק.
+3. **עוצר לאישור.** לא מתקין שום דבר לפני שאתם מאשרים.
+4. **מתקין ומפיץ.** רק את מה שאושר, ל-Claude (אתר, אפליקציה, תוסף Chrome), Claude Code, Antigravity ו-Gemini CLI. סקיל קיים באותו שם לא נמחק אלא עובר לגיבוי.
+
+## מה בפנים
+
+| קובץ | תפקיד |
+|---|---|
+| `SKILL.md` | ההוראות לסוכן |
+| `scripts/scan_skill.py` | סורק סטטי (Python, בלי ספריות חיצוניות): תווים נסתרים, הורדה והרצה, גישה לסודות, שינוי הגדרות סוכן, ניסיונות השתלטות על ההוראות, שליחה החוצה, קישורי שותפים |
+| `scripts/install_local.sh` | התקנה מקומית לכל הכלים, עם גיבוי ואפשרות `--skip` |
+| `scripts/make_bundle.py` | אריזה לקובץ `.skill` לכל סקיל וחבילה להתקנה במחשב |
+| `agents/skill-auditor.md` | סוכן קריאה-בלבד ל-Claude Code לבדיקה מקבילה של חבילות גדולות |
+| `references/report-template.md` | תבנית הדוח |
+
+## התקנה
+
+**Claude באתר ובאפליקציה:** הורידו את `secure-skill-installer.zip` מהמאגר, ואז בהגדרות → Capabilities → Skills העלו אותו.
+
+**Claude Code, Antigravity ו-Gemini CLI (Mac/Linux):**
+
+</div>
+
+```bash
+git clone https://github.com/uritron/secure-skill-installer.git
+bash secure-skill-installer/secure-skill-installer/scripts/install_local.sh secure-skill-installer --agent secure-skill-installer/secure-skill-installer/agents/skill-auditor.md
+```
+
+<div dir="rtl">
+
+**הפעלה:** צרפו קובץ או קישור של סקיל וכתבו "התקן סקיל".
+
+## חשוב לדעת
+
+- הסקיל לא מבטיח שסקיל בטוח. הוא אומר מה נבדק ומה לא.
+- סורק סטטי לא תופס הכול. העבודה האמיתית היא הקריאה המלאה של כל קובץ.
+- לא מחבר חשבונות, לא מכניס מפתחות API ולא שולח הודעות בלי אישור מפורש.
+
+</div>
+
+---
+
+### English
+
+A Claude skill that puts a security review in front of every third-party skill, plugin or agent you install. It quarantines the package, runs a static scanner, reads every file in full without executing anything, reports in plain language, waits for your approval, then installs only what you approved to Claude (web, desktop, Chrome), Claude Code, Antigravity and Gemini CLI. Existing skills with the same name are backed up, never deleted. It never promises a skill is safe.
+
+**License:** MIT · **Author:** [Uri Lev (אורי לוינשטיין) · urilev.com](https://urilev.com)
